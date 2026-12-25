@@ -62,3 +62,26 @@ for i in range(n):
 
 print(ans)
 ```
+
+### Задача 5 – Еще одна задача про шоколадку
+```python
+def solve(n, m):
+    if n == 1 or m == 1 or n % 2 == 0 or m % 2 == 0:
+        return 1
+
+    if n > m:
+        n, m = m, n
+
+    a = n * m // 2
+
+    for i in range(n // 2 + 1, n):
+        if a % i == 0 or (a + 1) % i == 0:
+            return 2
+
+    return 3
+
+t = int(input())
+for j in range(t):
+    n, m = map(int, input().split())
+    print(solve(n, m))
+```
